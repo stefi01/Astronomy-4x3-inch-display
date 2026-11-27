@@ -1905,11 +1905,19 @@ void drawHome() {
     gfx->print(line);
   }
   fillNow();
+  gfx->setTextWrap(false);
+  gfx->setTextSize(1);
   gfx->setTextColor(COL_MID, COL_DIM);
-  gfx->setCursor(140, 214);
+  gfx->setCursor(140, 208);
   if (moonNow.ok) {
-    gfx->setTextSize(1);
-    snprintf(line, sizeof(line), "distance from Earth  %.0f miles", moonNow.distAu * 92955807.0);
+    gfx->print("from Earth");
+    long miles = lroundf(moonNow.distAu * 92955807.0f);
+    if (miles < 0) miles = 0;
+    gfx->setCursor(140, 224);
+    if (miles >= 1000)
+      snprintf(line, sizeof(line), "%ld,%03ld miles", miles / 1000, miles % 1000);
+    else
+      snprintf(line, sizeof(line), "%ld miles", miles);
     gfx->print(line);
   } else
     gfx->print("tap for the moon");
@@ -1927,10 +1935,14 @@ void drawHome() {
     gfx->setTextSize(2);
     gfx->print(wifiOk ? "sky waiting" : "no wifi");
   }
+  gfx->setTextWrap(false);
   gfx->setTextColor(COL_MID, COL_DIM);
   gfx->setTextSize(1);
-  gfx->setCursor(424, 224);
-  snprintf(line, sizeof(line), "sun rise %s   sun set %s", sunUp[0] ? sunUp : "--", sunDown[0] ? sunDown : "--");
+  gfx->setCursor(424, 220);
+  snprintf(line, sizeof(line), "sun rise %s", sunUp[0] ? sunUp : "--");
+  gfx->print(line);
+  gfx->setCursor(424, 236);
+  snprintf(line, sizeof(line), "sun set %s", sunDown[0] ? sunDown : "--");
   gfx->print(line);
   drawHomeLower();
   drawFoot();

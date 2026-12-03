@@ -3558,11 +3558,17 @@ void drawWifi() {
   chip(274, 436, 252, 36, "RESET WIFI", false);
   chip(540, 436, 252, 36, "FACTORY", false);
 }
+void settleGlass() {
+  if (!rgbBus) return;
+  rgbBus->restartPanel();
+  rgbBus->restartPanel();
+}
 void openWifi() {
   wifiFocus = wifiSsid[0] ? 1 : 0;
   wifiMsg[0] = 0;
   if (!netBusy) startWifiScan();
   else wifiScanWait = true;
+  settleGlass();
   drawWifi();
 }
 void wifiAppend(char c) {
@@ -6290,6 +6296,7 @@ void connectWifi() {
   while (WiFi.status() != WL_CONNECTED && millis() - t0 < 15000) delay(50);
   wifiOk = WiFi.status() == WL_CONNECTED;
   lastWifiTry = millis();
+  settleGlass();
   if (wifiOk) {
     configTime(0, 0, "pool.ntp.org", "time.nist.gov");
     applyPlaceTz();
